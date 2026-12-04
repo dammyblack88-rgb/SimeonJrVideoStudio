@@ -1,4 +1,4 @@
-# OpenScene documentation
+# SimeonJr Video Studio documentation
 
 OpenScene is a natural-language video editor. Describe what you want, review the result, and refine it with timeline and node-based editing.
 
@@ -10,6 +10,7 @@ The editing flow is natural-language requests â†’ precise Timeline refinement â†
 - [Canvas workflows](canvas-workflows.md): quick starts, 12 blocks, original inputs and arrangement.
 - [Menus and layout](editor-menu-layout.md): desktop controls.
 - [Precise clip manipulation](timeline-snapping.md): snapping, trims and manual checks.
+- [Drone Shot Rescue](drone-shot-rescue.md): stabilisation, reframe and reviewable segment selection.
 - [Caption delivery](planning/2026-09-07-subtitle-delivery.md): burn-in and sidecar rules.
 
 - [Desktop-first scope](desktop-focus.md): mobile suspension and restoration boundary.
