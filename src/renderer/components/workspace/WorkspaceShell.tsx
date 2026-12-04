@@ -200,7 +200,7 @@ export function WorkspaceShell({
             {showProjectIdentity && <>
             <span className="os-ws-brand">
               <BrandMark />
-              <span>OpenScene</span>
+              <span>SIMEONJR VIDEO STUDIO</span>
             </span>
             <span className="os-ws-brand__divider" aria-hidden="true" />
             <Tooltip>

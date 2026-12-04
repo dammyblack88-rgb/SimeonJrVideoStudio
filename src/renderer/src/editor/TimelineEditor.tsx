@@ -336,7 +336,7 @@ export function TimelineEditor({ sourcePreview, preferProgramPreview = false, on
         {/* Keep the monitor's accessible heading while the workspace shell renders the visible project header. */}
         <div className="visually-hidden">
           <p className="section-kicker">Local studio</p>
-          <h1 id="timeline-editor-title">OpenScene</h1>
+          <h1 id="timeline-editor-title">SIMEONJR VIDEO STUDIO</h1>
           <span className="editor-program-region__subtitle">{t("Timeline editor")}</span>
         </div>
         <div className="editor-view" hidden={!canvasMode}>

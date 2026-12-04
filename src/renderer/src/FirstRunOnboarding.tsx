@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react';
 
 import { Button } from './ui';
 import { useI18n } from './i18n';
+import { PRODUCT_DEVELOPER_CREDIT } from '../../shared/productIdentity';
 
 type FirstRunOnboardingProps = {
   readonly onComplete: () => void;
@@ -17,7 +18,7 @@ type OnboardingStep = {
 const ONBOARDING_STEPS = [
   {
     kicker: 'Welcome',
-    title: 'Welcome to OpenScene',
+    title: 'Welcome to SIMEONJR VIDEO STUDIO',
     body: 'Edit videos in Chat, then refine the same project in the timeline or node canvas.',
     bullets: ['Create or open a project from the left sidebar.', 'Add footage and send editing requests in Chat.', 'Your project and editing history stay connected across all three modes.']
   },
@@ -78,6 +79,7 @@ export function FirstRunOnboarding({ onComplete }: FirstRunOnboardingProps): Rea
       <section className="first-run-onboarding__panel">
         <header className="first-run-onboarding__header">
           <p className="section-kicker">{t('First-run setup')}</p>
+          <p className="first-run-onboarding__credit">{PRODUCT_DEVELOPER_CREDIT}</p>
           <p className="first-run-onboarding__progress">{t('{current} of {total}', { current: stepIndex + 1, total: ONBOARDING_STEPS.length })}</p>
           <h1 id="first-run-onboarding-title">{t(step.title)}</h1>
           <p>{t(step.body)}</p>
@@ -97,7 +99,7 @@ export function FirstRunOnboarding({ onComplete }: FirstRunOnboardingProps): Rea
           <div className="first-run-onboarding__step-actions">
             <Button disabled={isFirstStep} onClick={() => setStepIndex((current) => Math.max(0, current - 1))}>{t('Back')}</Button>
             {isFinalStep ? (
-              <Button onClick={onComplete} variant="primary">{t('Start using OpenScene')}</Button>
+              <Button onClick={onComplete} variant="primary">{t('Start using SIMEONJR VIDEO STUDIO')}</Button>
             ) : (
               <Button autoFocus onClick={() => setStepIndex((current) => Math.min(ONBOARDING_STEPS.length - 1, current + 1))} variant="primary">{t('Next')}</Button>
             )}

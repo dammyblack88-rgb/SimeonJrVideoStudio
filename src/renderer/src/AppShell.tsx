@@ -13,6 +13,7 @@ import { projectAssetReference } from './editor/mediaAssetDrag';
 import { readChatDraft, writeChatDraft } from './agentChatDraft';
 import { ApplicationMenuProvider } from './ApplicationMenuContext';
 import { ApplicationMenuBar } from './ApplicationMenuBar';
+import { PRODUCT_NAME } from '../../shared/productIdentity';
 import { ExportPanel } from './editor/ExportPanel';
 import { TimelineEditorLeftDock } from './editor/TimelineEditorLeftDock';
 import { EditorLeftDockSplitter } from './editor/TimelineEditorLayoutControls';
@@ -83,7 +84,7 @@ function AppShellContent({ activePage, children, sidebar, onPageChange, onOpenSe
     <header className="product-chrome desktop-shell__chrome" aria-label={t("Application chrome")}>
       <div className="desktop-shell__chrome-content" data-has-tabs={editorActive && Boolean(editorTabs)}>
         <div className="desktop-shell__chrome-leading">
-        <ApplicationMenuBar brandLabel="OpenScene" editorActive={editorActive && !isBusy && !exportEditor?.isBusy}
+        <ApplicationMenuBar brandLabel={PRODUCT_NAME} editorActive={editorActive && !isBusy && !exportEditor?.isBusy}
           onExport={exportEditor === undefined ? undefined : () => setExportOpen(true)}
           canExport={canExport} onProjects={() => { if (!navigationLocked) onPageChange('projects'); }} onSettings={() => { if (!navigationLocked) onPageChange('settings'); }} onToggleAssistant={() => {}} assistantVisible={naturalVisible} canToggleAssistant={false} />
         {!settingsActive && <Button variant="ghost" size="icon" className="desktop-icon-button" aria-label={t("프로젝트 사이드바 전환")} title={t("프로젝트 사이드바")} aria-controls="desktop-sidebar" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(value => !value)}>
@@ -94,11 +95,11 @@ function AppShellContent({ activePage, children, sidebar, onPageChange, onOpenSe
         </div>
         {editorActive && editorTabs ? (
           <>
-            <span className="desktop-shell__title visually-hidden">{activeProjectContext?.name ?? 'OpenScene'}</span>
+            <span className="desktop-shell__title visually-hidden">{activeProjectContext?.name ?? PRODUCT_NAME}</span>
             <div className="desktop-shell__editor-tabs" inert={navigationLocked}>{editorTabs}</div>
           </>
         ) : (
-          <span className="desktop-shell__title" title={activeProjectContext?.name ?? "OpenScene"}>{activePage.id === 'settings' ? t("설정") : activeProjectContext?.name ?? 'OpenScene'}{hasUnsavedTimeline && activePage.id !== 'settings' ? ' ·' : ''}</span>
+          <span className="desktop-shell__title" title={activeProjectContext?.name ?? PRODUCT_NAME}>{activePage.id === 'settings' ? t("설정") : activeProjectContext?.name ?? PRODUCT_NAME}{hasUnsavedTimeline && activePage.id !== 'settings' ? ' ·' : ''}</span>
         )}
         <div className="desktop-shell__drag-space" aria-hidden="true" />
 
