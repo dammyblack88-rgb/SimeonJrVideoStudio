@@ -30,3 +30,6 @@ export type { NaturalStudioViewProps } from './NaturalStudioView';
 
 export { NodeWorkflowImpactPanel } from './NodeWorkflowImpactPanel';
 export type { NodeWorkflowImpactPanelProps } from './NodeWorkflowImpactPanel';
+
+export { DroneShotRescueWorkspace } from './DroneShotRescueWorkspace';
+export type { DroneShotRescueWorkspaceProps } from './DroneShotRescueWorkspace';

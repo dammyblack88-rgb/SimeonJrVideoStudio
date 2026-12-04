@@ -42,6 +42,7 @@ import { Button } from '../../components/ui';
 import '../../styles/workspace-shell.css';
 import type { TabDefinition } from '../ui';
 import { VideoConnectionCanvas } from './VideoConnectionCanvas';
+import { DroneEditorHost } from './DroneEditorHost';
 import './videoCanvas.css';
 import './editorWorkbench.css';
 
@@ -330,7 +331,9 @@ export function TimelineEditor({ sourcePreview, preferProgramPreview = false, on
         onProbeFailure={editor.reportMetadataProbeFailure}
         project={editor.project}
         retryRevisionsByAssetId={editor.metadataProbeRetryRevisionsByAssetId}
-      />}
+      >
+        <DroneEditorHost editor={editor} locked={isAgentBusy || editor.isBusy} />
+      </AssetMetadataProbeHost>}
 
       program={<main className="editor-program-region" id="editor-program-panel" aria-labelledby="timeline-editor-title">
         {/* Keep the monitor's accessible heading while the workspace shell renders the visible project header. */}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactElement, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type ReactElement, type ReactNode, type SyntheticEvent } from 'react';
 
 import type { MediaAsset, LocalProjectSnapshot } from '../../../shared/timelineTypes';
 import { assetsNeedingMetadata } from './dockTabs';
@@ -11,6 +11,7 @@ type AssetMetadataProbeHostProps = {
   readonly onProbeFailure: TimelineEditorController['reportMetadataProbeFailure'];
   readonly project: LocalProjectSnapshot | null;
   readonly retryRevisionsByAssetId: TimelineEditorController['metadataProbeRetryRevisionsByAssetId'];
+  readonly children?: ReactNode;
 };
 
 type AssetMetadataProbeProps = {
@@ -129,11 +130,12 @@ function AssetMetadataProbe({ asset, failureMessage, onMetadata, onProbeFailure,
     : <audio className="asset-probe" key={source.attemptId} src={source.url} preload="metadata" onAbort={onMediaFailure} onError={onMediaFailure} onLoadedMetadata={onLoadedMetadata} />;
 }
 
-export function AssetMetadataProbeHost({ failuresByAssetId, onMetadata, onProbeFailure, project, retryRevisionsByAssetId }: AssetMetadataProbeHostProps): ReactElement | null {
+export function AssetMetadataProbeHost({ failuresByAssetId, onMetadata, onProbeFailure, project, retryRevisionsByAssetId, children }: AssetMetadataProbeHostProps): ReactElement | null {
   if (project === null) return null;
 
   return (
     <>
+      {children}
       {assetsNeedingMetadata(project.assets).map((asset) => (
         <AssetMetadataProbe
           asset={asset}
