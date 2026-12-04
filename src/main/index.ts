@@ -83,6 +83,7 @@ import { discoverFfmpeg } from './ffmpegDiscovery';
 import { selectGpuH264Encoder } from './ffmpegHardwareEncoding';
 import { discoverOllama } from './ollamaDiscovery';
 import { measureExportedFile } from './exportMeasurement';
+import { PRODUCT_NAME } from '../shared/productIdentity';
 
 try {
   // Node loads the developer's local .env without bundling its secrets into
@@ -247,7 +248,7 @@ function getScreenPermissionStatus(): string {
  * macOS reads the application-menu title from the running bundle, so a dev run
  * still shows Electron; this is what a packaged build and the About panel use.
  */
-const APP_NAME = 'OpenScene';
+const APP_NAME = PRODUCT_NAME;
 let reaAnalysisWindow: BrowserWindow | null = null;
 let activeAgentChatSessions: AgentChatSessionManager | null = null;
 /** Window icon for platforms that take one; macOS uses the bundle icon. */

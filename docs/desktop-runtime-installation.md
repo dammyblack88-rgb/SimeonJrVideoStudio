@@ -1,5 +1,20 @@
 # Desktop runtime installation
 
+## Windows source builds
+
+Source builds of the Windows native process supervisor require Visual Studio C++
+Build Tools with the x64 and ARM64 C++ compilers and the Windows SDK. `npm test`,
+`npm run build` and `npm run package` use `scripts/build-windows-supervisor.ps1`
+to compile the supervisor and native test host before the JavaScript test/build
+steps run.
+
+Install the **Desktop development with C++** workload, confirm that the Visual
+Studio x64 and ARM64 component and Windows 10/11 SDK are present, then run the
+build commands again from a normal terminal. The build scripts do not download
+or install a compiler automatically. On machines that cannot build native code,
+use a prebuilt packaged application or a supported non-Windows development host;
+do not treat missing supervisor binaries as an application feature failure.
+
 OpenScene installs tools only after an explicit request in Settings → Local Tools.
 The desktop main process owns installer arguments, filesystem paths, status checks
 and shutdown. Installer requests reject subframes, unknown runtimes and concurrent

@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="resources/icon-128.png" alt="" width="56" valign="middle" /> OpenScene
+  <img src="resources/icon-128.png" alt="" width="56" valign="middle" /> SIMEONJR VIDEO STUDIO
 </h1>
 
 <p align="center">
@@ -8,6 +8,8 @@
 </p>
 
 <h2 align="center">Your footage. Your words. One edit.</h2>
+
+<p align="center"><strong>Built by SimeonJrStudios and Partners</strong></p>
 
 <p align="center">
   An open-source video editor with an editing assistant, a precise timeline, and a connected node canvas.<br />

@@ -75,9 +75,9 @@ export function createApplicationMenuTemplate(
   if (process.platform === 'darwin') {
     template.push(
       onCheckForUpdates === undefined
-        ? { label: 'OpenScene', role: 'appMenu' }
+        ? { label: 'SIMEONJR VIDEO STUDIO', role: 'appMenu' }
         : {
-            label: 'OpenScene',
+            label: 'SIMEONJR VIDEO STUDIO',
             submenu: [
               { role: 'about' },
               { type: 'separator' },

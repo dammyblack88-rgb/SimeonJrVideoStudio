@@ -6,7 +6,7 @@
 # app. That break is the cost of the rename and is stated in the release notes
 # rather than discovered.
 appId: tech.theorvane.openscene
-productName: OpenScene
+productName: SIMEONJR VIDEO STUDIO
 copyright: Open source under the MIT License
 # Declared so electron-builder generates the latest*.yml update manifests the
 # in-app updater reads. The release workflow uploads the artifacts itself with

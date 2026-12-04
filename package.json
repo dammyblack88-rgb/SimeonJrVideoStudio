@@ -1,8 +1,8 @@
 {
   "name": "video-window-recorder",
-  "productName": "OpenScene",
+  "productName": "SIMEONJR VIDEO STUDIO",
   "version": "0.11.0",
-  "description": "OpenScene local video editor with timeline, connected canvas and multimodal editing assistant.",
+  "description": "SIMEONJR VIDEO STUDIO local video editor with timeline, connected canvas and multimodal editing assistant.",
   "main": "./out/main/index.js",
   "type": "module",
   "scripts": {
