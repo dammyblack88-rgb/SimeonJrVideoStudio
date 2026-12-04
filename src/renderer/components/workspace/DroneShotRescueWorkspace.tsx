@@ -11,6 +11,7 @@ import {
   type DroneRescueTreatment
 } from '../../../shared/droneShotRescue';
 import type { MediaAsset } from '../../../shared/timelineTypes';
+import type { DroneRescueJob } from '../../../shared/droneShotRescueJob';
 import { SourceMediaPreview } from '../../src/editor/SourceMediaPreview';
 import './drone-shot-rescue.css';
 
@@ -51,6 +52,8 @@ export function DroneShotRescueWorkspace({
   const [startSec, setStartSec] = useState('0');
   const [endSec, setEndSec] = useState('0');
   const [error, setError] = useState('');
+  const [job, setJob] = useState<DroneRescueJob>();
+  const [startingRender, setStartingRender] = useState(false);
   const [treatment, setTreatment] = useState<DroneRescueTreatment>(() => applyDronePreset('cinematic-aerial-reveal'));
 
   const asset = videos.find(item => item.id === assetId) ?? null;
@@ -64,6 +67,57 @@ export function DroneShotRescueWorkspace({
   useEffect(() => {
     setTreatment(applyDronePreset(presetId));
   }, [presetId]);
+
+  useEffect(() => {
+    if (!job || job.status !== 'running') return;
+    let active = true;
+    const timer = window.setInterval(() => {
+      void window.videoTool.droneRescueGet({ jobId: job.id }).then(result => {
+        if (active && result.ok) setJob(result.value);
+      }).catch(() => {
+        if (active) setError('Drone treatment status is unavailable.');
+      });
+    }, 500);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [job?.id, job?.status]);
+
+  const startRender = async (): Promise<void> => {
+    if (!asset) return;
+    const startMs = Math.round(Number(startSec) * 1000);
+    const endMs = Math.round(Number(endSec) * 1000);
+    if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs <= startMs ||
+      endMs > (asset.metadata?.durationMs ?? 0)) {
+      setError('Choose a valid source range inside the original recording.');
+      return;
+    }
+    setStartingRender(true);
+    setError('');
+    try {
+      const result = await window.videoTool.droneRescueStart({
+        projectId,
+        assetId: asset.id,
+        sourceStartMs: startMs,
+        sourceEndMs: endMs,
+        treatment
+      });
+      if (result.ok) setJob(result.value);
+      else setError(result.error.message);
+    } catch {
+      setError('The real FFmpeg treatment could not be started.');
+    } finally {
+      setStartingRender(false);
+    }
+  };
+
+  const cancelRender = async (): Promise<void> => {
+    if (!job || job.status !== 'running') return;
+    try {
+      const result = await window.videoTool.droneRescueCancel({ jobId: job.id });
+      if (result.ok) setJob(result.value);
+    } catch {
+      setError('The Drone Shot Rescue cancellation request failed.');
+    }
+  };
 
   const updateTreatment = (changes: Partial<DroneRescueTreatment>): void => {
     try {
@@ -176,15 +230,25 @@ export function DroneShotRescueWorkspace({
         <fieldset>
           <legend>Picture treatment</legend>
           <label><input type="checkbox" checked={treatment.stabilize} onChange={event => updateTreatment({ stabilize: event.target.checked })} /> Stabilise (FFmpeg vidstab; export service pending)</label>
-          <label>Rotation <Input type="number" min="-360" max="360" step="1" value={treatment.rotationDegrees} onChange={event => updateTreatment({ rotationDegrees: Number(event.target.value) })} /></label>
+          <label>Rotation <Input type="number" min="0" max="360" step="1" value={treatment.rotationDegrees} onChange={event => updateTreatment({ rotationDegrees: Number(event.target.value) })} /></label>
           <label>Scale <Input type="number" min="0.25" max="4" step="0.01" value={treatment.scale} onChange={event => updateTreatment({ scale: Number(event.target.value) })} /></label>
           <label>Speed <Input type="number" min="0.25" max="4" step="0.05" value={treatment.speed} onChange={event => updateTreatment({ speed: Number(event.target.value) })} /></label>
         </fieldset>
       </div>
 
       {error && <p role="alert" className="drone-rescue__error">{error}</p>}
+      {job && <p role="status">
+        FFmpeg treatment: {job.status}
+        {job.status === 'running' ? ` · ${Math.round(job.progress * 100)}%` : ''}
+        {job.outputFileName ? ` · ${job.outputFileName}` : ''}
+        {job.error ? ` · ${job.error}` : ''}
+      </p>}
       <div className="drone-rescue__actions">
         <Button variant="ghost" disabled={!asset} onClick={() => setPresetId('cinematic-aerial-reveal')}>Reset</Button>
+        <Button variant="default" disabled={!asset || startingRender || job?.status === 'running'} onClick={() => void startRender()}>
+          Render real FFmpeg treatment
+        </Button>
+        {job?.status === 'running' && <Button variant="ghost" onClick={() => void cancelRender()}>Cancel render</Button>}
         <Button variant="primary" disabled={!asset || !trackId} onClick={approve}>Approve and insert clip</Button>
       </div>
     </section>

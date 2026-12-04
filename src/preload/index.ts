@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
 import { REA_ANALYSIS_CHANNELS, type ReaAnalysisInput, type ReaAnalysisJob, type ReaAnalysisRuntime, type ReaPrepareImportInput } from '../shared/reaVideoAnalysis';
+import { DRONE_RESCUE_CHANNELS, type DroneRescueJob, type DroneRescueRuntime, type DroneRescueStartInput } from '../shared/droneShotRescueJob';
 import { REA_GENERATION_CHANNELS, type ReaGenerationApi } from '../shared/reaGenerationApi';
 
 import type {
@@ -82,6 +83,10 @@ export interface VideoToolApi extends JevCredentialApi, JevConfigApi, ReaGenerat
   reaAnalysisGet(input: { readonly jobId: string }): Promise<ApiResponse<ReaAnalysisJob>>;
   reaAnalysisCancel(input: { readonly jobId: string }): Promise<ApiResponse<ReaAnalysisJob>>;
   reaAnalysisPrepareImport(input: ReaPrepareImportInput): Promise<ApiResponse<readonly unknown[]>>;
+  droneRescueRuntime(): Promise<ApiResponse<DroneRescueRuntime>>;
+  droneRescueStart(input: DroneRescueStartInput): Promise<ApiResponse<DroneRescueJob>>;
+  droneRescueGet(input: { readonly jobId: string }): Promise<ApiResponse<DroneRescueJob>>;
+  droneRescueCancel(input: { readonly jobId: string }): Promise<ApiResponse<DroneRescueJob>>;
   shortsStart(input: ShortsStartInput): Promise<ApiResponse<ShortsJob>>;
   shortsGet(input: ShortsJobInput): Promise<ApiResponse<ShortsJob>>;
   shortsList(input: ShortsListInput): Promise<ApiResponse<readonly ShortsJob[]>>;
@@ -207,6 +212,10 @@ const videoTool: VideoToolApi = {
   reaAnalysisGet: input => ipcRenderer.invoke(REA_ANALYSIS_CHANNELS.get, input),
   reaAnalysisCancel: input => ipcRenderer.invoke(REA_ANALYSIS_CHANNELS.cancel, input),
   reaAnalysisPrepareImport: input => ipcRenderer.invoke(REA_ANALYSIS_CHANNELS.prepareImport, input),
+  droneRescueRuntime: () => ipcRenderer.invoke(DRONE_RESCUE_CHANNELS.runtime),
+  droneRescueStart: input => ipcRenderer.invoke(DRONE_RESCUE_CHANNELS.start, input),
+  droneRescueGet: input => ipcRenderer.invoke(DRONE_RESCUE_CHANNELS.get, input),
+  droneRescueCancel: input => ipcRenderer.invoke(DRONE_RESCUE_CHANNELS.cancel, input),
   getJevConfig: () => ipcRenderer.invoke(JEV_CONFIG_CHANNELS.get),
   setJevConfig: config => ipcRenderer.invoke(JEV_CONFIG_CHANNELS.set, config),
   getJevCredentialStatus: () => ipcRenderer.invoke(JEV_CREDENTIAL_CHANNELS.status),

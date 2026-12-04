@@ -134,8 +134,8 @@ export function applyDronePreset(presetId: DroneRescuePresetId): DroneRescueTrea
 }
 
 export function validateDroneTreatment(treatment: DroneRescueTreatment): DroneRescueTreatment {
-  if (!Number.isFinite(treatment.rotationDegrees) || treatment.rotationDegrees < -360 || treatment.rotationDegrees > 360) {
-    throw new Error('Rotation must be between -360 and 360 degrees.');
+  if (!Number.isFinite(treatment.rotationDegrees) || treatment.rotationDegrees < 0 || treatment.rotationDegrees > 360) {
+    throw new Error('Rotation must be between 0 and 360 degrees.');
   }
   if (!Number.isFinite(treatment.scale) || treatment.scale < 0.25 || treatment.scale > 4) {
     throw new Error('Scale must be between 0.25 and 4.');
