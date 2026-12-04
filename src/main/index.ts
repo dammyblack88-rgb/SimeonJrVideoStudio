@@ -18,6 +18,8 @@ import { resolveWhisperCppRuntime } from './whisperCppAdapter';
 import { IPC_CHANNELS } from '../shared/ipc';
 import { ReaVideoAnalysisService } from './reaVideoAnalysisService';
 import { registerReaAnalysisIpc } from './reaVideoAnalysisIpc';
+import { DroneShotRescueService } from './droneShotRescueService';
+import { registerDroneShotRescueIpc } from './droneShotRescueIpc';
 import { ReaGenerationJobStore } from './reaGenerationJobStore';
 import { ReaGenerationService } from './reaGenerationService';
 import { registerReaGenerationIpc } from './reaGenerationIpc';
@@ -109,6 +111,15 @@ const reaAnalysis = new ReaVideoAnalysisService(async ({ projectId, assetId }) =
   if (!asset || !source) throw new Error('Imported source unavailable.');
   return { kind: asset.kind, path: source.filePath };
 });
+const droneRescue = new DroneShotRescueService(
+  join(app.getPath('userData'), 'drone-rescue'),
+  async ({ projectId, assetId }) => {
+    const asset = await projectStore.getAsset(projectId, assetId);
+    const source = await assetLibraryStore.getPlaybackSource(projectId, assetId);
+    if (!asset || !source) throw new Error('Imported source unavailable.');
+    return { kind: asset.kind, path: source.filePath };
+  }
+);
 const audioDetachService = new AudioDetachService({ projects: projectStore, assets: assetLibraryStore });
 const exportJobStore = new ExportJobStore();
 const credentialStore = new CredentialStore(app.getPath('userData'));
@@ -419,6 +430,7 @@ async function installIpcHandlers(): Promise<void> {
   });
   registerExportIpcHandlers(ipcMain, exportIpcService);
   registerReaAnalysisIpc({ service: reaAnalysis, ipcMain, getOwnWindow: () => reaAnalysisWindow });
+  registerDroneShotRescueIpc({ service: droneRescue, ipcMain, getOwnWindow: () => reaAnalysisWindow });
   registerReaGenerationIpc({ service: reaGeneration, ipcMain, getOwnWindow: () => reaAnalysisWindow });
   ipcMain.handle(IPC_CHANNELS.shortsStart, (_event, payload: unknown) => shortsService.start(payload));
   ipcMain.handle(IPC_CHANNELS.ollamaDiscover, (_event, payload: unknown) => discoverOllama(payload));
@@ -648,6 +660,7 @@ app.on('before-quit', event => {
     transcriptionService.shutdown(),
     audioDetachService.shutdown(),
     reaAnalysis.dispose(),
+    droneRescue.dispose(),
     reaGeneration.dispose(),
     localProcesses.shutdown()
   ]);
